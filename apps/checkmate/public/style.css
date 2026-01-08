@@ -1,0 +1,179 @@
+:root {
+    --bg-color: #E3F2FD;
+    --accent: #FFF59D;
+    --border: 3px solid #000;
+    --shadow: 4px 4px 0px 0px #000;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: inline-block;
+    background: #fff;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 10px 30px;
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.neo-box {
+    background: #fff;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    border: var(--border);
+    padding: 15px;
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    outline: none;
+}
+
+button {
+    background: #fff;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    font-family: var(--font-main);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 15px 30px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: all 0.1s;
+}
+
+button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+#btn-brainstorm {
+    background-color: var(--accent);
+}
+
+.tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+    min-height: 10px;
+}
+
+.tray.hidden {
+    display: none;
+}
+
+.sticker {
+    background: var(--accent);
+    padding: 15px;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+    user-select: none;
+}
+
+.sticker:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 10;
+}
+
+.list-section h2 {
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    padding: 5px 15px;
+    transform: rotate(-2deg);
+    margin-bottom: 20px;
+    border: 3px solid #fff;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.list-item {
+    background: #fff;
+    border: var(--border);
+    padding: 15px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.large-btn {
+    width: 100%;
+    font-size: 1.5rem;
+    padding: 20px;
+    background-color: #FF8A80; /* A different pop color for main action */
+}
+
+.schedule-output {
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: var(--border);
+    box-shadow: var(--shadow);
+}
+
+th, td {
+    border: var(--border);
+    padding: 15px;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+th {
+    background-color: #E0E0E0;
+    font-weight: 900;
+}

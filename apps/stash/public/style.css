@@ -1,0 +1,425 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #9be2d5 0%, #bcaee0 100%);
+    --logo-color: #dce775; /* Lime green */
+    --btn-orange: #ffab91;
+    --btn-blue: #0288d1;
+    --btn-blue-hover: #0277bd;
+    --paper: #ffffff;
+    --text-main: #333333;
+    --shelf-wood: #a1887f;
+    --shelf-wood-dark: #5d4037;
+    
+    /* Updated Book Colors to match the image (Teals, Greys) */
+    --spine-1: #80cbc4; /* Teal */
+    --spine-2: #b0bec5; /* Grey */
+    --spine-3: #546e7a; /* Blue Grey */
+    --spine-4: #263238; /* Dark Slate */
+    --spine-5: #4db6ac; /* Another Teal */
+    
+    --overlay-bg: rgba(0, 0, 0, 0.6);
+}
+
+body {
+    margin: 0;
+    font-family: 'Merriweather', serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    background-attachment: fixed; /* Ensure gradient covers full scroll */
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+button {
+    cursor: pointer;
+    font-family: 'Merriweather', serif;
+    transition: all 0.2s ease;
+}
+
+/* Auth Overlay - Keep largely the same but update colors */
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--overlay-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 300px;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.auth-card h1 {
+    color: var(--text-main);
+    margin-top: 0;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Merriweather', serif;
+    box-sizing: border-box;
+}
+
+.auth-card button {
+    background: var(--btn-blue);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.switch-auth {
+    font-size: 0.8rem;
+    margin-top: 15px;
+    cursor: pointer;
+    color: #666;
+    text-decoration: underline;
+}
+
+/* Main App */
+#app-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--logo-color);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    letter-spacing: 1px;
+}
+
+.logout-btn {
+    background: #ff8a65; /* Salmon/Orange */
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px; /* Pill shape */
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logout-btn:hover {
+    background: #ff7043;
+    transform: translateY(-1px);
+}
+
+/* Desk / Input */
+#desk {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden; /* For connected button */
+}
+
+#url-input {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: none;
+    font-family: 'Merriweather', serif;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #555;
+    outline: none;
+}
+
+#url-input::placeholder {
+    color: #aaa;
+}
+
+#analyze-btn {
+    padding: 0 30px;
+    background: var(--btn-blue);
+    color: white;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#analyze-btn:hover {
+    background: var(--btn-blue-hover);
+}
+
+/* Bookshelf */
+#bookshelf-container {
+    padding: 0;
+}
+
+.shelf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #455a64; /* Darker text for header */
+    margin-bottom: 15px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.shelf-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #37474f;
+}
+
+#category-filter {
+    padding: 8px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Merriweather', serif;
+    color: #555;
+    cursor: pointer;
+    outline: none;
+}
+
+#bookshelf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end; /* Books sit on bottom */
+    padding: 40px 40px 0 40px; /* Padding inside the frosted glass */
+    min-height: 250px;
+    
+    /* Frosted Glass Effect */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none; /* Connects to plank */
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+.shelf-plank {
+    height: 25px;
+    /* Realistic Wood Texture (Gradient) */
+    background: linear-gradient(to bottom, #d7ccc8 0%, #8d6e63 100%);
+    border-top: 1px solid #a1887f;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border-radius: 0 0 4px 4px;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+/* Wood grain detail (simple) */
+.shelf-plank::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 50px,
+        rgba(255, 255, 255, 0.1) 50px,
+        rgba(255, 255, 255, 0.1) 53px
+    );
+    opacity: 0.3;
+}
+
+/* Book Spines */
+.book-spine {
+    width: 32px;
+    height: 180px; /* Base height, JS randomizes */
+    margin-right: 6px;
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.2); /* Shadow to left */
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+    padding: 10px 0;
+    overflow: hidden;
+    user-select: none;
+    position: relative;
+    font-family: 'Merriweather', serif;
+    letter-spacing: 0.5px;
+}
+
+/* Spine highlight/texture */
+.book-spine::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; width: 4px;
+    background: linear-gradient(to right, rgba(0,0,0,0.2), transparent);
+}
+
+.book-spine:hover {
+    transform: translateY(-5px) scale(1.02);
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Updated Categories mapped to new palette */
+/* Note: Server still sends categories like 'Tech', 'Health', etc. 
+   We map them to our new color CSS classes. */
+.cat-Tech { background-color: var(--spine-1); }
+.cat-Health { background-color: var(--spine-5); }
+.cat-Finance { background-color: var(--spine-3); }
+.cat-Science { background-color: var(--spine-4); }
+.cat-Art { background-color: var(--spine-2); }
+.cat-History { background-color: var(--shelf-wood-dark); }
+.cat-Other { background-color: #90a4ae; }
+
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Lighter overlay */
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #ffffff;
+    width: 90%;
+    max-width: 550px;
+    padding: 50px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 2.5rem;
+    line-height: 2rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.8rem;
+}
+
+.meta {
+    font-style: italic;
+    color: #888;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+}
+
+.primary-btn {
+    background: var(--btn-blue);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    flex-grow: 1;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--btn-blue-hover);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #ccc;
+    color: #666;
+    padding: 12px 25px;
+    border-radius: 4px;
+}
+
+.secondary-btn:hover {
+    border-color: #999;
+    color: #333;
+}
+
+/* Read View */
+.book-open {
+    border-left: none; /* Remove old binding style */
+}
+
+.book-body {
+    line-height: 1.8;
+    color: #444;
+}
+
+.read-more-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--btn-blue);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(2, 136, 209, 0.2);
+    transition: border-color 0.2s;
+}
+
+.read-more-link:hover {
+    border-bottom-color: var(--btn-blue);
+}

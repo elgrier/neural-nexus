@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stash - Digital Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Auth Overlay -->
+    <div id="auth-overlay" class="overlay">
+        <div class="auth-card">
+            <h1>Stash</h1>
+            <p>Your intelligent digital library.</p>
+            
+            <div id="login-form">
+                <input type="text" id="login-username" placeholder="Username">
+                <input type="password" id="login-password" placeholder="Password">
+                <button onclick="login()">Enter Library</button>
+                <p class="switch-auth">New here? <span onclick="showRegister()">Sign a Guest Book</span></p>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <input type="text" id="reg-username" placeholder="Choose a Username">
+                <input type="password" id="reg-password" placeholder="Choose a Password">
+                <button onclick="register()">Register</button>
+                <p class="switch-auth">Already a member? <span onclick="showLogin()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-container" class="hidden">
+        <header>
+            <div class="logo">Stash</div>
+            <button onclick="logout()" class="logout-btn">Leave Library</button>
+        </header>
+
+        <section id="desk">
+            <div class="input-group">
+                <input type="text" id="url-input" placeholder="Paste article URL to stash...">
+                <button id="analyze-btn" onclick="analyzeUrl()">Analyze</button>
+            </div>
+        </section>
+
+        <section id="bookshelf-container">
+            <div class="shelf-header">
+                <h2>My Collection</h2>
+                <select id="category-filter" onchange="filterLibrary()">
+                    <option value="All">All Tags</option>
+                </select>
+            </div>
+            <div id="bookshelf">
+                <!-- Books will be injected here -->
+            </div>
+            <div class="shelf-plank"></div>
+        </section>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content paper">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2 id="preview-title">Title Loading...</h2>
+            <p class="meta"><span id="preview-category">Category</span> | <span id="preview-tags">Tags</span></p>
+            <p id="preview-summary">Summary loading...</p>
+            <div class="actions">
+                <button onclick="confirmStash()" class="primary-btn">Stash It</button>
+                <button onclick="closePreview()" class="secondary-btn">Discard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Read Modal -->
+    <div id="read-modal" class="modal hidden">
+        <div class="modal-content paper book-open">
+            <span class="close-modal" onclick="closeRead()">&times;</span>
+            <h2 id="read-title"></h2>
+            <div class="book-body">
+                <p id="read-summary"></p>
+                <a id="read-link" href="#" target="_blank" class="read-more-link">Read Full Article &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

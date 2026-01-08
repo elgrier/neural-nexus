@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkmate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">CHECKMATE</h1>
+        </header>
+
+        <main>
+            <section class="input-section neo-box">
+                <input type="text" id="main-input" placeholder="What do you want to get done?">
+                <button id="btn-brainstorm">BRAINSTORM</button>
+            </section>
+
+            <div id="dependencies-tray" class="tray hidden">
+                <!-- Stickers will appear here -->
+            </div>
+
+            <section class="list-section">
+                <h2>MY LIST</h2>
+                <div id="todo-list" class="todo-list">
+                    <!-- Selected tasks go here -->
+                </div>
+            </section>
+
+            <div class="actions">
+                <button id="btn-plan" class="large-btn">PLAN MY DAY</button>
+            </div>
+
+            <div id="schedule-container" class="schedule-output">
+                <!-- Schedule table goes here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
